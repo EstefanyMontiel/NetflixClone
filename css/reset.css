@@ -1,0 +1,51 @@
+/*Elimina estilos predeterminados*/
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+    font-size: 16px;
+
+}
+body{
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;/*Fuentes suaves*/
+}
+img,video{
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+button{
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit; 
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Mejora accesibilidad para lectores de pantalla */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
