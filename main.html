@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mi blog personal estilo Netflix - Momentos importantes de mi vida">
+    
+    <title>Vida - Blog Personal</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+    
+    <!-- CSS en orden correcto -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+    body {
+        animation: fadeInPage 0.8s ease;
+    }
+    
+    @keyframes fadeInPage {
+        from {
+            opacity: 0;
+            transform: scale(1.05);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+</style>
+
+</head>
+<body>
+    
+    <!-- 
+        HEADER
+        Usa <header> para semántica correcta
+        aria-label mejora accesibilidad
+    -->
+    <header class="header" id="header" role="banner">
+        <div class="header__container">
+            <!-- Logo -->
+            <h1 class="header__logo" aria-label="MiVida">
+                <a href="#" onclick="location.reload()">NETFLIX</a>
+            </h1>
+            
+            <!-- Navegación -->
+            <nav class="header__nav" role="navigation" aria-label="Navegación principal">
+                <ul class="nav__list">
+                    <li><a href="#" class="nav__link active" data-category="todos">Inicio</a></li>
+                    <li><a href="#" class="nav__link" data-category="Biografia">Biografias</a></li>
+                    <li><a href="#" class="nav__link" data-category="Decalogos">Decálogos</a></li>
+                    <li><a href="#" class="nav__link" data-category="Autor">Autor</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Buscador -->
+            <div class="header__search">
+                <form class="search-form" role="search" onsubmit="return false;">
+                    <label for="searchInput" class="sr-only">Buscar acontecimientos</label>
+                    <input 
+                        type="search" 
+                        id="searchInput" 
+                        class="search-form__input"
+                        placeholder="Buscar momentos..."
+                        autocomplete="off"
+                        aria-label="Campo de búsqueda"
+                    >
+                    <button type="submit" class="search-form__button" aria-label="Buscar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- 
+        BANNER PRINCIPAL
+        Hero section con imagen de fondo
+    -->
+    <section class="banner" role="banner">
+        <div class="banner__overlay"></div>
+        <div class="banner__content">
+            <h2 class="banner__title">Bienvenido a Mi Historia</h2>
+            <p class="banner__description">
+                Explora los momentos más importantes y significativos de mi vida
+            </p>
+            <button class="banner__button" onclick="scrollToContent()">
+                <span>Comenzar</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7 10l5 5 5-5z"/>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- 
+        CONTENIDO PRINCIPAL
+        Aquí se cargarán dinámicamente los acontecimientos
+    -->
+    <main class="main-content" id="mainContent" role="main">
+        
+        <!-- Mensaje cuando no hay resultados -->
+        <div class="no-results" id="noResults" style="display: none;">
+            <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <h3>No se encontraron resultados</h3>
+            <p>Intenta con otros términos de búsqueda</p>
+        </div>
+
+        <!-- Sección de categorías (se llena con JS) -->
+        <div id="contentContainer"></div>
+        
+    </main>
+    <!-- 
+        MODAL PARA DETALLES
+        Ventana emergente para mostrar información completa
+    -->
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal__overlay" onclick="closeModal()"></div>
+        <div class="modal__container">
+            <!-- Botón cerrar -->
+            <button class="modal__close" onclick="closeModal()" aria-label="Cerrar modal">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            
+            <div class="modal__content">
+                <!-- Video -->
+                <div class="modal__media">
+                    <video 
+                        id="modalVideo" 
+                        class="modal__video" 
+                        controls 
+                        preload="metadata"
+                        aria-label="Video del acontecimiento"
+                    >
+                        <source src="" type="video/mp4">
+                        Tu navegador no soporta videos HTML5.
+                    </video>
+                </div>
+                
+                <!-- Información -->
+                <div class="modal__info">
+                    <h2 id="modalTitle" class="modal__title"></h2>
+                    
+                    <div class="modal__meta">
+                        <time id="modalDate" class="modal__date"></time>
+                        <span id="modalCategory" class="modal__category"></span>
+                    </div>
+                    
+                    <p id="modalDescription" class="modal__description"></p>
+                    
+                    <!-- Tags opcionales -->
+                    <div id="modalTags" class="modal__tags"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript - Orden correcto de carga -->
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/main.js"></script>
+    
+</body>
+</html>

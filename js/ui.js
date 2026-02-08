@@ -127,56 +127,70 @@ function crearSeccionCategoria(categoria, eventos) {
     
     return section;
 }
-
 /**
- * Crea una card HTML para un acontecimiento
- * @param {Object} evento - Datos del acontecimiento
- * @returns {HTMLElement} Elemento article
+ * Crea una tarjeta HTML para un acontecimiento
  */
-function crearEventCard(evento) {
-    const article = document.createElement('article');
-    article.className = 'event-card';
-    article.setAttribute('data-id', evento.id);
-    article.setAttribute('role', 'button');
-    article.setAttribute('tabindex', '0');
-    article.setAttribute('aria-label', `Ver detalles de ${evento.titulo}`);
+function crearCard(evento) {
+    const card = document.createElement('article');
+    card.className = 'movie-card';
+    card.setAttribute('data-id', evento.id);
     
-    // Evento de click
-    article.addEventListener('click', () => openModal(evento.id));
-    
-    // Evento de teclado para accesibilidad
-    article.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openModal(evento.id);
-        }
-    });
-    
-    article.innerHTML = `
-        <div class="event-card__image-container">
-            <img 
-                src="${evento.imagen || APP_CONFIG.placeholderImage}" 
-                alt="${evento.titulo}"
-                class="event-card__image"
-                loading="lazy"
-            >
-            <div class="event-card__overlay">
-                <div class="event-card__play-icon">
-                    <svg width="30" height="30" viewBox="0 0 24 24" fill="white">
-                        <path d="M8 5v14l11-7z"/>
-                    </svg>
-                </div>
+    card.innerHTML = `
+        <div class="movie-card__image">
+            <img src="${evento.imagen}" alt="${evento.titulo}" loading="lazy">
+            <div class="movie-card__overlay">
+                <button class="movie-card__play" onclick="openModal(${evento.id})">
+                    ▶ Reproducir
+                </button>
+                <button class="movie-card__expand" onclick="toggleCardExpand(${evento.id})">
+                    ⓘ Más info
+                </button>
             </div>
         </div>
-        <div class="event-card__info">
-            <h3 class="event-card__title">${evento.titulo}</h3>
-            <time class="event-card__date">${evento.fecha}</time>
-            <span class="event-card__category">${APP_CONFIG.categories[evento.categoria]}</span>
+        <div class="movie-card__info">
+            <h3 class="movie-card__title">${evento.titulo}</h3>
+            <p class="movie-card__date">${evento.fecha}</p>
+            <p class="movie-card__short-desc">${evento.descripcion}</p>
+            
+            <!-- CONTENIDO EXPANDIBLE -->
+            <div class="movie-card__expanded">
+                <div class="movie-card__summary">
+                    <h4>📖 Resumen</h4>
+                    <p>${evento.resumen || evento.descripcion}</p>
+                </div>
+                
+                ${evento.puntosImportantes ? `
+                <div class="movie-card__points">
+                    <h4>⭐ Puntos Importantes</h4>
+                    <ol>
+                        ${evento.puntosImportantes.map(punto => `<li>${punto}</li>`).join('')}
+                    </ol>
+                </div>
+                ` : ''}
+            </div>
         </div>
     `;
     
-    return article;
+    return card;
 }
+
+/**
+ * Expande/Contrae una tarjeta
+ */
+function toggleCardExpand(eventoId) {
+    const card = document.querySelector(`.movie-card[data-id="${eventoId}"]`);
+    if (!card) return;
+    
+    card.classList.toggle('movie-card--expanded');
+    
+    // Cerrar otras tarjetas abiertas (opcional)
+    document.querySelectorAll('.movie-card--expanded').forEach(otherCard => {
+        if (otherCard !== card) {
+            otherCard.classList.remove('movie-card--expanded');
+        }
+    });
+}
+
 
 // ========================================
 // MODAL - VENTANA DE DETALLES
@@ -326,4 +340,8 @@ function setupNavigation() {
             filterCategory(categoria);
         });
     });
+}
+
+function crearEventCard(evento) {
+    return crearCard(evento);
 }

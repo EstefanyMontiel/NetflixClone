@@ -3,162 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Mi blog personal estilo Netflix - Momentos importantes de mi vida">
-    
-    <title>Vida - Blog Personal</title>
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
-    
-    <!-- CSS en orden correcto -->
+    <title>Netflix - Iniciar sesión</title>
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/variables.css">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
-    
-    <!-- 
-        HEADER
-        Usa <header> para semántica correcta
-        aria-label mejora accesibilidad
-    -->
-    <header class="header" id="header" role="banner">
-        <div class="header__container">
-            <!-- Logo -->
-            <h1 class="header__logo" aria-label="MiVida">
-                <a href="#" onclick="location.reload()">NETFLIX</a>
-            </h1>
-            
-            <!-- Navegación -->
-            <nav class="header__nav" role="navigation" aria-label="Navegación principal">
-                <ul class="nav__list">
-                    <li><a href="#" class="nav__link active" data-category="todos">Inicio</a></li>
-                    <li><a href="#" class="nav__link" data-category="Biografia">Biografias</a></li>
-                    <li><a href="#" class="nav__link" data-category="Decalogos">Decálogos</a></li>
-                    <li><a href="#" class="nav__link" data-category="Autor">Autor</a></li>
-                </ul>
-            </nav>
-            
-            <!-- Buscador -->
-            <div class="header__search">
-                <form class="search-form" role="search" onsubmit="return false;">
-                    <label for="searchInput" class="sr-only">Buscar acontecimientos</label>
-                    <input 
-                        type="search" 
-                        id="searchInput" 
-                        class="search-form__input"
-                        placeholder="Buscar momentos..."
-                        autocomplete="off"
-                        aria-label="Campo de búsqueda"
-                    >
-                    <button type="submit" class="search-form__button" aria-label="Buscar">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <path d="m21 21-4.35-4.35"></path>
-                        </svg>
-                    </button>
-                </form>
-            </div>
+    <div class="netflix-login">
+        <!-- Fondo con blur -->
+        <div class="login-bg">
+            <div class="login-bg__gradient"></div>
+            <img src="assets/img/img1.jpg" alt="Background">
         </div>
-    </header>
-
-    <!-- 
-        BANNER PRINCIPAL
-        Hero section con imagen de fondo
-    -->
-    <section class="banner" role="banner">
-        <div class="banner__overlay"></div>
-        <div class="banner__content">
-            <h2 class="banner__title">Bienvenido a Mi Historia</h2>
-            <p class="banner__description">
-                Explora los momentos más importantes y significativos de mi vida
-            </p>
-            <button class="banner__button" onclick="scrollToContent()">
-                <span>Comenzar</span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M7 10l5 5 5-5z"/>
-                </svg>
-            </button>
-        </div>
-    </section>
-
-    <!-- 
-        CONTENIDO PRINCIPAL
-        Aquí se cargarán dinámicamente los acontecimientos
-    -->
-    <main class="main-content" id="mainContent" role="main">
         
-        <!-- Mensaje cuando no hay resultados -->
-        <div class="no-results" id="noResults" style="display: none;">
-            <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="8" x2="12" y2="12"></line>
-                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        <!-- Header con logo -->
+        <header class="login-header">
+            <svg class="netflix-logo" viewBox="0 0 111 30" aria-hidden="true">
+                <g>
+                    <path d="M105.06233,14.2806261 L110.999156,30 C109.249227,29.7497422 107.500234,29.4366857 105.718437,29.1554972 L102.374168,20.4686475 L98.9371075,28.4375293 C97.2499766,28.1563408 95.5928391,28.061674 93.9057081,27.8432843 L99.9372012,14.0931671 L94.4680851,-5.68434189e-14 L99.5313525,-5.68434189e-14 L102.593495,7.87421502 L105.874965,-5.68434189e-14 L110.999156,-5.68434189e-14 L105.06233,14.2806261 Z M90.4686475,-5.68434189e-14 L85.8749649,-5.68434189e-14 L85.8749649,27.2499766 C87.3746368,27.3437061 88.9371075,27.4055675 90.4686475,27.5930265 L90.4686475,-5.68434189e-14 Z M81.9055207,26.93692 C78.5186216,26.4094689 75.0307304,25.7081673 71.7478769,24.8618583 L71.7478769,-5.68434189e-14 L76.3685358,-5.68434189e-14 L76.3685358,21.8745899 C78.0157024,22.3248891 79.6885338,22.7432431 81.9055207,23.2743923 L81.9055207,26.93692 Z M64.2496954,10.6561065 L64.2496954,15.3435186 L57.8442216,15.3435186 L57.8442216,25.9996251 L53.2186709,25.9996251 L53.2186709,-5.68434189e-14 L66.3436123,-5.68434189e-14 L66.3436123,4.68741213 L57.8442216,4.68741213 L57.8442216,10.6561065 L64.2496954,10.6561065 Z M45.3435186,4.68741213 L45.3435186,26.2498828 C43.7810479,26.2498828 42.1876465,26.2498828 40.6561065,26.3117443 L40.6561065,4.68741213 L35.8121661,4.68741213 L35.8121661,-5.68434189e-14 L50.2183897,-5.68434189e-14 L50.2183897,4.68741213 L45.3435186,4.68741213 Z M30.749836,15.5928391 C28.687787,15.5928391 26.2498828,15.5928391 24.4999531,15.6875059 L24.4999531,22.6562939 C27.2499766,22.4678976 30,22.2495079 32.7809542,22.1557784 L32.7809542,26.6557316 L19.812541,27.6876933 L19.812541,-5.68434189e-14 L32.7809542,-5.68434189e-14 L32.7809542,4.68741213 L24.4999531,4.68741213 L24.4999531,10.9991564 C26.3126816,10.9991564 29.0936358,10.9054269 30.749836,10.9054269 L30.749836,15.5928391 Z M4.78114163,12.9684132 L4.78114163,29.3429562 C3.09401069,29.5313525 1.59340144,29.7497422 0,30 L0,-5.68434189e-14 L4.4690224,-5.68434189e-14 L10.562377,17.0315868 L10.562377,-5.68434189e-14 L15.2497891,-5.68434189e-14 L15.2497891,28.061674 C13.5935889,28.3437998 11.906458,28.4375293 10.1246602,28.6868498 L4.78114163,12.9684132 Z" fill="#E50914"></path>
+                </g>
             </svg>
-            <h3>No se encontraron resultados</h3>
-            <p>Intenta con otros términos de búsqueda</p>
-        </div>
-
-        <!-- Sección de categorías (se llena con JS) -->
-        <div id="contentContainer"></div>
+        </header>
         
-    </main>
-
-    <!-- 
-        MODAL PARA DETALLES
-        Ventana emergente para mostrar información completa
-    -->
-    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <div class="modal__overlay" onclick="closeModal()"></div>
-        <div class="modal__container">
-            <!-- Botón cerrar -->
-            <button class="modal__close" onclick="closeModal()" aria-label="Cerrar modal">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-            
-            <div class="modal__content">
-                <!-- Video -->
-                <div class="modal__media">
-                    <video 
-                        id="modalVideo" 
-                        class="modal__video" 
-                        controls 
-                        preload="metadata"
-                        aria-label="Video del acontecimiento"
-                    >
-                        <source src="" type="video/mp4">
-                        Tu navegador no soporta videos HTML5.
-                    </video>
-                </div>
+        <!-- Contenedor del formulario -->
+        <main class="login-main">
+            <div class="login-form-container">
+                <h1 class="login-title">Inicia sesión</h1>
                 
-                <!-- Información -->
-                <div class="modal__info">
-                    <h2 id="modalTitle" class="modal__title"></h2>
-                    
-                    <div class="modal__meta">
-                        <time id="modalDate" class="modal__date"></time>
-                        <span id="modalCategory" class="modal__category"></span>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <input 
+                            type="email" 
+                            id="email" 
+                            class="form-input"
+                            placeholder=" "
+                            autocomplete="email"
+                            required
+                        >
+                        <label for="email" class="form-label">Email o número de teléfono</label>
                     </div>
                     
-                    <p id="modalDescription" class="modal__description"></p>
+                    <div class="form-group">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            class="form-input"
+                            placeholder=" "
+                            autocomplete="current-password"
+                            required
+                        >
+                        <label for="password" class="form-label">Contraseña</label>
+                        <button type="button" class="show-password" id="togglePassword">
+                            Mostrar
+                        </button>
+                    </div>
                     
-                    <!-- Tags opcionales -->
-                    <div id="modalTags" class="modal__tags"></div>
+                    <button type="submit" class="submit-btn">
+                        Iniciar sesión
+                    </button>
+                    
+                    <div class="form-options">
+                        <div class="remember-me">
+                            <input type="checkbox" id="rememberMe" class="checkbox">
+                            <label for="rememberMe">Recuérdame</label>
+                        </div>
+                        <a href="#" class="help-link">¿Necesitas ayuda?</a>
+                    </div>
+                </form>
+                
+                <div class="signup-link">
+                    ¿Primera vez en Netflix? <a href="#">Suscríbete ahora</a>.
                 </div>
+                
+                
             </div>
-        </div>
+        </main>
+        
+        <!-- Footer (opcional) -->
+        <footer class="login-footer">
+            <p>¿Preguntas? Llama al <a href="#">800-953-1335</a></p>
+        </footer>
     </div>
-
-    <!-- JavaScript - Orden correcto de carga -->
-    <script src="js/config.js"></script>
-    <script src="js/data.js"></script>
-    <script src="js/ui.js"></script>
-    <script src="js/search.js"></script>
-    <script src="js/main.js"></script>
     
+    <script src="js/login.js"></script>
 </body>
 </html>

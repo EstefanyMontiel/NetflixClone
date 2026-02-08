@@ -531,58 +531,217 @@ UTILIDADES
     pointer-events: none;
 }
 
-/* ============================================
-   ESTILOS PARA YOUTUBE
-============================================ */
+/* ========================================
+   TARJETAS EXPANDIBLES
+======================================== */
 
-/* Badge de YouTube en las cards */
-.event-card__youtube-badge {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background-color: #ff0000;
-    color: white;
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 0.7rem;
-    font-weight: 600;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    gap: 4px;
+.movie-card {
+    position: relative;
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    background: var(--color-bg-medium);
+    transition: all var(--transition-base);
+    cursor: pointer;
 }
 
-/* Botón de YouTube en el modal */
-.youtube-link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-xs);
-    padding: var(--spacing-sm) var(--spacing-md);
-    background-color: #ff0000;
+.movie-card:hover {
+    transform: scale(1.05);
+    box-shadow: var(--box-shadow-lg);
+    z-index: 10;
+}
+
+.movie-card__image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+}
+
+.movie-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-base);
+}
+
+.movie-card:hover .movie-card__image img {
+    transform: scale(1.1);
+}
+
+.movie-card__overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    padding: var(--spacing-md);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.movie-card:hover .movie-card__overlay {
+    opacity: 1;
+}
+
+.movie-card__play,
+.movie-card__expand {
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: var(--color-primary);
     color: white;
+    border: none;
     border-radius: var(--border-radius-sm);
     font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.movie-card__expand {
+    background: rgba(255,255,255,0.2);
+}
+
+.movie-card__play:hover {
+    background: var(--color-primary-dark);
+}
+
+.movie-card__expand:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+.movie-card__info {
+    padding: var(--spacing-md);
+}
+
+.movie-card__title {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-xs);
+}
+
+.movie-card__date {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--spacing-sm);
+}
+
+.movie-card__short-desc {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: 1.4;
+}
+
+/* SECCIÓN EXPANDIBLE */
+.movie-card__expanded {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+    margin-top: 0;
+}
+
+.movie-card--expanded .movie-card__expanded {
+    max-height: 1000px;
+    margin-top: var(--spacing-md);
+}
+
+.movie-card--expanded {
+    transform: scale(1);
+    z-index: 50;
+}
+
+.movie-card__summary,
+.movie-card__points {
     margin-bottom: var(--spacing-md);
-    transition: all var(--transition-fast);
 }
 
-.youtube-link:hover {
-    background-color: #cc0000;
-    transform: translateY(-2px);
-    box-shadow: var(--box-shadow-md);
+.movie-card__summary h4,
+.movie-card__points h4 {
+    color: var(--color-primary);
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-sm);
 }
 
-/* Indicador de carga en búsqueda */
-.loading-spinner {
-    animation: spin 1s linear infinite;
+.movie-card__summary p {
+    color: var(--color-text-primary);
+    line-height: 1.6;
 }
 
-@keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+.movie-card__points ol {
+    list-style: decimal;
+    padding-left: var(--spacing-lg);
+    color: var(--color-text-primary);
 }
 
-/* Categoría YouTube */
-.event-card__category[data-category="youtube"] {
-    background-color: #ff0000;
+.movie-card__points li {
+    margin-bottom: var(--spacing-xs);
+    line-height: 1.5;
+}
+/* ========================================
+   SECCIÓN AUTOR
+======================================== */
+
+.author-section {
+    padding: var(--spacing-2xl) var(--spacing-xl);
+    background: var(--color-bg-dark);
+}
+
+.author-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.author-section__title {
+    font-size: var(--font-size-3xl);
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-primary);
+}
+
+.author-section__intro {
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.author-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.author-photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--border-radius-md);
+    aspect-ratio: 3/4;
+    cursor: pointer;
+}
+
+.author-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-base);
+}
+
+.author-photo:hover img {
+    transform: scale(1.15);
+}
+
+.author-photo__caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    padding: var(--spacing-md);
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    transform: translateY(100%);
+    transition: transform var(--transition-base);
+}
+
+.author-photo:hover .author-photo__caption {
+    transform: translateY(0);
 }
