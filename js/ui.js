@@ -135,6 +135,11 @@ function crearCard(evento) {
     card.className = 'movie-card';
     card.setAttribute('data-id', evento.id);
     
+    // SI ES CATEGORÍA AUTOR, RENDERIZAR GALERÍA ESPECIAL
+    if (evento.categoria === 'Autor' && evento.galeria) {
+        return crearAuthorGallery(evento);
+    }
+
     card.innerHTML = `
         <div class="movie-card__image">
             <img src="${evento.imagen}" alt="${evento.titulo}" loading="lazy">
@@ -173,6 +178,55 @@ function crearCard(evento) {
     
     return card;
 }
+
+/**
+ * NUEVA FUNCIÓN: Crear galería especial para Autor
+ */
+function crearAuthorGallery(evento) {
+    const section = document.createElement('section');
+    section.className = 'author-section-full';
+    
+    section.innerHTML = `
+        <div class="author-header">
+            <h2 class="author-section__title">Estefany Montiel</h2>
+            <p class="author-section__intro">${evento.descripcion}</p>
+        </div>
+        
+        <div class="author-gallery">
+            ${evento.galeria.map((img, index) => `
+                <div class="author-photo" onclick="openImageModal('${img}', ${index})">
+                    <img src="${img}" alt="Momento ${index + 1}" loading="lazy">
+                    <div class="author-photo__caption">
+                        <span>Foto ${index + 1}</span>
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+    `;
+    
+    return section;
+}
+
+
+/**
+ * NUEVA FUNCIÓN: Abrir imagen en modal
+ */
+function openImageModal(imageSrc, index) {
+    const modal = document.getElementById('modal');
+    const modalContent = modal.querySelector('.modal__container');
+    
+    modalContent.innerHTML = `
+        <button class="modal__close" onclick="closeModal()">✕</button>
+        <div class="modal__image-view">
+            <img src="${imageSrc}" alt="Foto ${index + 1}">
+            <p class="modal__image-caption">Foto ${index + 1}</p>
+        </div>
+    `;
+    
+    modal.classList.add('modal--active');
+    document.body.style.overflow = 'hidden';
+}
+
 
 /**
  * Expande/Contrae una tarjeta
@@ -253,7 +307,6 @@ function closeModal() {
         DOM.modalVideo.pause();
     }
 }
-
 
 /**
  * Cerrar modal al presionar ESC

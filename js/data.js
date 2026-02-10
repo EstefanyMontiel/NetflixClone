@@ -22,8 +22,8 @@ const acontecimientos = [
         imagen: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800",
         video: "assets/videos/graduacion.mp4",
         descripcion:
-        "Invertir tu tiempo.",
-        resumen: "Invertir tu tiempo ", 
+        "Invertir tu .",
+        resumen: " ", 
         puntos: ["Honestidad como base del exito", "", ],
         tags: ["Invertir", "Calidad", "Éxito", "Responsabilidad"]
     },
@@ -55,7 +55,7 @@ const acontecimientos = [
         categoria: "Decalogos",
         imagen: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=800",
         video: "assets/videos/guitarra.mp4",
-        descripcion: "Siempre admiré a quienes podían tocar instrumentos musicales. Este año decidí que era mi turno. Compré una guitarra acústica y comencé clases en línea. Al principio, mis dedos dolían y los acordes sonaban fatal, pero con práctica diaria he visto progreso. Ya puedo tocar algunas canciones sencillas y la satisfacción que siento es indescriptible. La música se ha convertido en mi forma de relajarme después de un día estresante.",
+        descripcion: "Sie a quienes podían tocar instrumentos musicales. Este año decidí que era mi turno. Compré una guitarra acústica y comencé clases en línea. Al principio, mis dedos dolían y los acordes sonaban fatal, pero con práctica diaria he visto progreso. Ya puedo tocar algunas canciones sencillas y la satisfacción que siento es indescriptible. La música se ha convertido en mi forma de relajarme después de un día estresante.",
         tags: ["música", "aprendizaje", "guitarra", "pasión"]
     },
     {
@@ -65,7 +65,7 @@ const acontecimientos = [
         categoria: "Autor",
         imagen: "assets/img/author.jpg",
         video: "assets/videos/guitarra.mp4",
-        descripcion: "Siempre admiré a quienes podían tocar instrumentos musicales. Este año decidí que era mi turno. Compré una guitarra acústica y comencé clases en línea. Al principio, mis dedos dolían y los acordes sonaban fatal, pero con práctica diaria he visto progreso. Ya puedo tocar algunas canciones sencillas y la satisfacción que siento es indescriptible. La música se ha convertido en mi forma de relajarme después de un día estresante.",
+        descripcion:"Correo: fanny18mre@gmail.com. Ingeniería en Software ", 
         tags: ["música", "aprendizaje", "guitarra", "pasión"],
         galeria: [
             "assets/img/img1.jpg",

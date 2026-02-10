@@ -12,7 +12,7 @@ const APP_CONFIG = {
         todos: 'Todos',
         Biografia: 'Biografía',
         Decalogos: 'Decálogo',
-        Autor: 'Estefany Montiel',
+        Autor: 'Autor',
     },
     
     // Configuración de búsqueda
